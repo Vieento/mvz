@@ -1,0 +1,53 @@
+name: Migraciones
+
+# Producción: proyecto Supabase zedkooyvqodlzdpvziea.
+# En un PR a main muestra qué migraciones se aplicarían; al fusionar en main las aplica.
+# Secretos del repositorio: SUPABASE_ACCESS_TOKEN (token personal de Supabase) y SUPABASE_DB_PASSWORD.
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["supabase/migrations/**"]
+  push:
+    branches: [main]
+    paths: ["supabase/migrations/**"]
+  workflow_dispatch:
+
+env:
+  PROJECT_REF: zedkooyvqodlzdpvziea
+  SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+  SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+
+jobs:
+  pendientes:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec supabase link --project-ref "$PROJECT_REF"
+      - name: Migraciones que se aplicarán en producción
+        run: pnpm exec supabase db push --dry-run
+
+  aplicar:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: produccion
+    concurrency:
+      group: migraciones-produccion
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec supabase link --project-ref "$PROJECT_REF"
+      - run: pnpm exec supabase db push --yes
