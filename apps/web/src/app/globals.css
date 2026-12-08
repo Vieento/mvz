@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Los valores --mvz-* se inyectan en <html> desde @mvz/ui-tokens (ver layout.tsx). */
+@theme inline {
+  --color-bg: var(--mvz-bg);
+  --color-surface: var(--mvz-surface);
+  --color-surface-alt: var(--mvz-surfaceAlt);
+  --color-line: var(--mvz-border);
+  --color-ink: var(--mvz-text);
+  --color-muted: var(--mvz-textMuted);
+  --color-brand: var(--mvz-brand);
+  --color-brand-dark: var(--mvz-brandDark);
+  --color-brand-soft: var(--mvz-brandSoft);
+  --color-accent: var(--mvz-accent);
+  --color-accent-soft: var(--mvz-accentSoft);
+  --color-danger: var(--mvz-danger);
+  --color-danger-soft: var(--mvz-dangerSoft);
+  --color-warning: var(--mvz-warning);
+  --color-warning-soft: var(--mvz-warningSoft);
+  --color-success: var(--mvz-success);
+  --color-success-soft: var(--mvz-successSoft);
+  --color-info: var(--mvz-info);
+  --color-info-soft: var(--mvz-infoSoft);
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--mvz-bg);
+  color: var(--mvz-text);
+}
+
+button:not(:disabled),
+[role="button"] {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mvz-brand);
+  outline-offset: 2px;
+}
+
+@media print {
+  @page {
+    size: letter landscape;
+    margin: 10mm;
+  }
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+.print-only {
+  display: none;
+}
