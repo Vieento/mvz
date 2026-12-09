@@ -147,5 +147,10 @@ test("administración: personal, catálogos y auditoría", async ({ page }) => {
   await expect(page.getByRole("cell", { name: "Maropitant" })).toBeVisible();
   await nav(page, "Auditoría");
   await expect(page.getByRole("cell", { name: "Aplicaciones" }).first()).toBeVisible();
+  await expect(page.getByText("Inició sesión").first()).toBeVisible();
   await shot(page, "14-auditoria");
+  await page.getByLabel("Filtrar por tipo de registro").selectOption("accesos");
+  await expect(page.getByRole("cell", { name: "Acceso", exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("cell", { name: "Aplicaciones" })).toHaveCount(0);
+  await shot(page, "15-accesos");
 });

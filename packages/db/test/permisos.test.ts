@@ -73,6 +73,14 @@ describe("acceso", () => {
     const esc = await recep.from("staff").update({ role: "admin" }).eq("id", seed.staff.recep!).select("id");
     expect(esc.data ?? []).toHaveLength(0);
   });
+
+  it("solo administración ve los accesos, ligados a su persona", async () => {
+    const accesos = await admin.rpc("access_log", { p_limit: 50 });
+    expect(accesos.error).toBeNull();
+    const mio = accesos.data!.find((r) => r.action === "login" && r.email === DEMO.admin);
+    expect(mio?.staff_id).toBe(seed.staff.admin);
+    for (const db of [mvz, recep, tablet, anon]) expect((await db.rpc("access_log", { p_limit: 5 })).error).not.toBeNull();
+  });
 });
 
 describe("firma con PIN", () => {

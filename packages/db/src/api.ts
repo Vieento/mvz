@@ -19,6 +19,9 @@ export function listStaff(db: Db, opts: { includeInactive?: boolean } = {}) {
   return q(query);
 }
 
+/** Inicios y cierres de sesión registrados por el servidor de Auth. Solo administración. */
+export const listAccessLog = (db: Db, limit = 200) => q(db.rpc("access_log", { p_limit: limit }));
+
 export const verifyPin = (db: Db, s: Signature) => call(db.rpc("verify_pin", { p_staff: s.staffId, p_pin: s.pin }));
 export const setPin = (db: Db, staffId: string, pin: string) => call(db.rpc("set_pin", { p_staff: staffId, p_new_pin: pin }));
 
