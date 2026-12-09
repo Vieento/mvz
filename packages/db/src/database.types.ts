@@ -487,7 +487,12 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "admit_patient":
+            "access_log":
+{ Args: { "p_limit"?: number }; Returns: {
+              "action": string,"at": string,"email": string,"ip": string,"staff_id": string
+            }[]
+                           },
+"admit_patient":
 { Args: { "p_data": Json,"p_pin"?: string,"p_staff"?: string,"p_visit": string }; Returns: Json
                            },
 "create_order":
